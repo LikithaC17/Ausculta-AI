@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ausculta AI | Digital Stethoscope Screening</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load FontAwesome via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Printable Report Wrapper (Hidden in Browser view) -->
+    <div id="print-report-wrapper" class="print-only">
+        <div class="print-header">
+            <h2>Ausculta AI - Early Screening Report</h2>
+            <p><strong>Date:</strong> <span id="print-date"></span></p>
+        </div>
+        <div class="print-body">
+            <div class="print-row"><strong>File Examined:</strong> <span id="print-filename"></span></div>
+            <div class="print-row"><strong>Body Area:</strong> <span id="print-area"></span></div>
+            <div class="print-row"><strong>Symptoms:</strong> <span id="print-symptoms"></span></div>
+
+            <div class="print-divider"></div>
+
+            <div class="print-row"><strong>AI Prediction:</strong> <span id="print-prediction"></span></div>
+            <div class="print-row"><strong>Confidence Score:</strong> <span id="print-confidence"></span></div>
+            <div class="print-row"><strong>Risk Indicator:</strong> <span id="print-risk"></span> / 95</div>
+            <div class="print-row"><strong>Priority Action Level:</strong> <span id="print-priority"></span></div>
+
+            <div class="print-divider"></div>
+
+            <div class="print-row"><strong>Clinical Guidance:</strong>
+                <p id="print-guidance"></p>
+            </div>
+            <div class="print-row"><strong>Preventive Tips:</strong>
+                <p id="print-tips"></p>
+            </div>
+        </div>
+        <div class="print-footer">
+            <p><strong>DISCLAIMER:</strong> Ausculta AI is an AI-powered early screening prototype and not a replacement
+                for professional medical diagnosis. Consult a doctor for definitive medical advice.</p>
+        </div>
+    </div>
+
+
+    <div class="no-print">
+        <!-- Gradient Background Elements -->
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+
+        <!-- Navigation -->
+        <nav class="glass-nav">
+            <div class="nav-container">
+                <div class="logo"><i class="fa-solid fa-stethoscope"></i> Ausculta <span>AI</span></div>
+                <div class="nav-links">
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#demo">Demo</a>
+                    <a href="#history">History</a>
+                    <a href="#assistant">AI Assistant</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="badge">Next-Gen Health Tech Prototype</div>
+                <h1 class="glow-text">Digital Stethoscope for AI-Based Early Health Screening</h1>
+                <p class="description">Simulate an AI-powered early screening system analyzing heart & lung audio
+                    alongside robust symptom checking to provide intelligent health insights instantaneously.</p>
+                <div class="hero-buttons">
+                    <a href="#demo" class="cta-btn primary"><i class="fa-solid fa-play"></i> Start Screening</a>
+                    <a href="#how-it-works" class="cta-btn secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How Ausculta AI Works -->
+        <section class="container" id="how-it-works">
+            <div class="section-header center">
+                <h2>How Ausculta AI Works</h2>
+                <p>Our intelligent architecture processes clinical inputs in five seamless steps.</p>
+            </div>
+            <div class="workflow-grid">
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <h4>1. Upload Audio</h4>
+                    <p>Send high-fidelity stethoscope recordings in any audio format.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-notes-medical"></i></div>
+                    <h4>2. Select Symptoms</h4>
+                    <p>Provide critical context by mapping present clinical symptoms.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-child-reaching"></i></div>
+                    <h4>3. Choose Body Area</h4>
+                    <p>Identify anatomical sources like Heart, Lungs, or Chest.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h4>4. AI Analysis</h4>
+                    <p>The Smart Risk Engine fuses audio quality and symptomatic severity.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <h4>5. Get Results</h4>
+                    <p>Receive comprehensive priority levels and clinical guidance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Demo Section -->
+        <div class="container demo-wrapper" id="demo">
+            <div class="section-header">
+                <h2>Live System Demo</h2>
+                <p>Upload a demo file or use sample audio to see the Smart Risk Engine in action.</p>
+            </div>
+
+            <div class="grid-row">
+
+                <!-- Upload Section -->
+                <div class="card glass-card upload-card">
+                    <div class="card-title"><i class="fa-solid fa-file-waveform"></i> Audio Input</div>
+                    <div class="drag-drop-zone" id="drop-zone">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        <h4>Drag & Drop Audio</h4>
+                        <p>or click to browse local files</p>
+                        <span class="file-limits">Supports any audio format (Max 16MB)</span>
+                        <input type="file" id="audio-input" accept="audio/*" hidden>
+                    </div>
+
+                    <div class="file-display" id="file-display" style="display: none;">
+                        <div class="file-info-row">
+                            <i class="fa-solid fa-file-audio text-primary"></i>
+                            <span id="file-name" class="font-outfit fw-600">filename.wav</span>
+                            <button class="icon-btn remove-btn" id="remove-file" title="Remove file"><i
+                                    class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div id="audio-player-container">
+                            <audio id="audio-player" controls></audio>
+                        </div>
+                        <div class="upload-success"><i class="fa-solid fa-circle-check"></i> Ready for analysis</div>
+                    </div>
+                </div>
+
+                <!-- Context Inputs -->
+                <div class="card glass-card side-panel-card">
+
+                    <!-- Body Area Selection -->
+                    <div class="card-title"><i class="fa-solid fa-child-reaching"></i> Body Area</div>
+                    <div class="body-area-picker">
+                        <label class="radio-pill">
+                            <input type="radio" name="body_area" value="Heart" checked>
+                            <span>Heart</span>
+                        </label>
+                        <label class="radio-pill">
+                            <input type="radio" name="body_area" value="Lungs">
+                            <span>Lungs</span>
+                        </label>
+                        <label class="radio-pill">
+                            <input type="radio" name="body_area" value="Chest">
+                            <span>Chest</span>
+                        </label>
+                        <label class="radio-pill">
+                            <input type="radio" name="body_area" value="Back">
+                            <span>Back</span>
+                        </label>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- Symptoms Section -->
+                    <div class="card-title"><i class="fa-solid fa-stethoscope"></i> Symptoms <span
+                            class="badge-optional">Optional</span></div>
+
+                    <div class="symptom-pills">
+                        <label class="symptom-pill hidden-checkbox-wrapper">
+                            <input type="checkbox" value="Chest Pain" class="symptom-checkbox">
+                            <span class="pill-text"><i class="fa-solid fa-heart-crack"></i> Chest Pain</span>
+                        </label>
+                        <label class="symptom-pill hidden-checkbox-wrapper">
+                            <input type="checkbox" value="Shortness of Breath" class="symptom-checkbox">
+                            <span class="pill-text"><i class="fa-solid fa-lungs-virus"></i> Short Breath</span>
+                        </label>
+                        <label class="symptom-pill hidden-checkbox-wrapper">
+                            <input type="checkbox" value="Cough" class="symptom-checkbox">
+                            <span class="pill-text"><i class="fa-solid fa-head-side-cough"></i> Cough</span>
+                        </label>
+                        <label class="symptom-pill hidden-checkbox-wrapper">
+                            <input type="checkbox" value="Fever" class="symptom-checkbox">
+                            <span class="pill-text"><i class="fa-solid fa-temperature-high"></i> Fever</span>
+                        </label>
+                        <label class="symptom-pill hidden-checkbox-wrapper">
+                            <input type="checkbox" value="Wheezing" class="symptom-checkbox">
+                            <span class="pill-text"><i class="fa-solid fa-virus"></i> Wheezing</span>
+                        </label>
+                        <label class="symptom-pill hidden-checkbox-wrapper">
+                            <input type="checkbox" value="Fast Heartbeat" class="symptom-checkbox">
+                            <span class="pill-text"><i class="fa-solid fa-heart-pulse"></i> Fast Heartbeat</span>
+                        </label>
+                        <label class="symptom-pill hidden-checkbox-wrapper">
+                            <input type="checkbox" value="Fatigue" class="symptom-checkbox">
+                            <span class="pill-text"><i class="fa-solid fa-battery-quarter"></i> Fatigue</span>
+                        </label>
+                        <label class="symptom-pill hidden-checkbox-wrapper">
+                            <input type="checkbox" value="Dizziness" class="symptom-checkbox">
+                            <span class="pill-text"><i class="fa-solid fa-arrows-spin"></i> Dizziness</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Analyze Action -->
+            <div class="action-container">
+                <button class="analyze-btn mega-btn" id="analyze-btn" disabled>
+                    <div class="btn-content">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Run AI Analysis</span>
+                    </div>
+                    <div class="btn-glow"></div>
+                </button>
+                <div id="loading-indicator" class="loading-container hidden">
+                    <div class="pulse-ring"></div>
+                    <div class="loading-text">Analyzing audio frequencies & mapping symptomatic priority...</div>
+                </div>
+                <div id="error-message" class="error-msg hidden"><i class="fa-solid fa-triangle-exclamation"></i>
+                    <span></span></div>
+            </div>
+
+            <!-- Result Dashboard -->
+            <div id="result-dashboard" class="result-dashboard hidden">
+                <div class="glass-card result-wrapper">
+
+                    <div class="dashboard-head">
+                        <h2 class="dashboard-title"><i class="fa-solid fa-microscope"></i> AI Screening Report</h2>
+                        <button id="download-report-btn" class="report-btn"><i class="fa-solid fa-download"></i>
+                            Download Screening Report</button>
+                    </div>
+
+                    <div class="result-top-row">
+                        <div class="file-metadata">
+                            <span class="meta-label">Source</span>
+                            <span class="meta-value" id="res-filename">patient.wav</span>
+                        </div>
+                        <div class="file-metadata">
+                            <span class="meta-label">Body Area</span>
+                            <span class="meta-value" id="res-body-area">Heart</span>
+                        </div>
+                        <div class="file-metadata audio-quality" id="audio-quality-box">
+                            <span class="meta-label">Audio Quality</span>
+                            <span class="meta-value status-good" id="res-audio-quality">Good</span>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-box prediction-box">
+                            <p class="metric-label">System Prediction</p>
+                            <h3 class="metric-main" id="res-prediction">Evaluating...</h3>
+                            <div class="risk-badge" id="res-risk-badge">Low Priority</div>
+                        </div>
+
+                        <!-- Risk Score Bar -->
+                        <div class="metric-box conf-box">
+                            <div class="conf-text" style="width: 100%;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <p class="metric-label">Smart Risk Score</p>
+                                    <p class="metric-label">Confidence: <span id="res-confidence">0%</span></p>
+                                </div>
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items: flex-end; margin-top:20px;">
+                                    <h3 class="metric-main" id="res-risk-score" style="margin:0; font-size:3rem;">0</h3>
+                                    <span style="font-size:1.2rem; color:var(--text-muted); font-weight:700;">/
+                                        95</span>
+                                </div>
+                                <div class="progress-bar-bg container-fluid mt-2">
+                                    <div class="progress-bar-fill" id="risk-progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explainable AI -->
+                    <div class="explainable-box">
+                        <h4><i class="fa-solid fa-network-wired"></i> Why this result?</h4>
+                        <ul>
+                            <li id="explain-audio">...</li>
+                            <li id="explain-symptoms">...</li>
+                            <li id="explain-quality">...</li>
+                        </ul>
+                    </div>
+
+                    <div class="guidance-box" id="res-guidance-box">
+                        <div class="guidance-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                        <div class="guidance-content">
+                            <h4>Clinical Guidance</h4>
+                            <p id="res-guidance">-</p>
+
+                            <h4 style="margin-top: 15px;">Preventive Tips</h4>
+                            <p id="res-tips">-</p>
+                        </div>
+                    </div>
+
+                    <div class="symptoms-recorded hidden" id="res-symptoms-container">
+                        <strong>Reported Symptoms:</strong> <span id="res-symptoms"></span>
+                    </div>
+
+                    <div class="inline-disclaimer">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Ausculta AI is an AI-powered early screening prototype and not a replacement for
+                            professional medical diagnosis.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Assistant Section -->
+        <div class="container dual-section" id="assistant">
+            <!-- Ask Ausculta AI -->
+            <section class="info-block glass-card chat-assistant">
+                <h2 class="font-outfit"><i class="fa-solid fa-message text-accent"></i> Ask Ausculta AI</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-message bot-message">
+                            Hi, I’m Ausculta AI. Ask me about your results, risk, or next steps.
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off">
+                        <button id="chat-send-btn" class="chat-send-btn"><i
+                                class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why This Matters & Future -->
+            <section class="info-block glass-card">
+                <h2 class="font-outfit"><i class="fa-solid fa-earth-americas text-primary"></i> Why This Matters</h2>
+                <div class="impact-list">
+                    <div class="impact-item">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <div>
+                            <h5>Early Triage Detection</h5>
+                            <p>Provides a rapid baseline assessment before critical specialist availability drops.</p>
+                        </div>
+                    </div>
+                    <div class="impact-item">
+                        <i class="fa-solid fa-house-medical"></i>
+                        <div>
+                            <h5>Affordable Rural Healthcare</h5>
+                            <p>Democratizes screening for communities lacking advanced cardiological equipment.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="font-outfit" style="margin-top:2rem;"><i class="fa-solid fa-rocket text-accent"></i> Future
+                    Scope</h2>
+                <div class="tags-grid">
+                    <div class="scope-tag"><i class="fa-solid fa-mobile-screen"></i> Multi-lingual Mobile App</div>
+                    <div class="scope-tag"><i class="fa-solid fa-briefcase-medical"></i> Smart Stethoscope Connect</div>
+                    <div class="scope-tag"><i class="fa-solid fa-video"></i> Telemedicine Integration</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- History Section -->
+        <div class="container" id="history">
+            <div class="section-header">
+                <h2>Analysis History</h2>
+                <p>Filter by risk level to review your temporal screening portfolio.</p>
+            </div>
+
+            <div class="history-controls">
+                <button class="filter-btn active" data-filter="All">All</button>
+                <button class="filter-btn" data-filter="Critical">Critical</button>
+                <button class="filter-btn" data-filter="High">High</button>
+                <button class="filter-btn" data-filter="Moderate">Moderate</button>
+                <button class="filter-btn" data-filter="Low">Low</button>
+            </div>
+
+            <div class="history-cards-container" id="history-container">
+                <div class="empty-state" id="no-history-msg">
+                    <i class="fa-solid fa-inbox"></i>
+                    <p>No screening records present.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer & Disclaimer -->
+        <footer>
+            <div class="container">
+                <div class="disclaimer glass-disclaimer">
+                    <div class="disclaimer-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="disclaimer-text">
+                        <strong>MEDICAL SAFETY DISCLAIMER:</strong> Ausculta AI is an AI-powered early screening
+                        prototype and not a replacement for professional medical diagnosis. Consult a doctor for
+                        definitive medical advice.
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="logo"><i class="fa-solid fa-stethoscope"></i> Ausculta <span>AI</span></div>
+
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
